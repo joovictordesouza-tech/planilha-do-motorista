@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planilha do Motorista · quanto sobra de verdade de cada km</title>
+<meta name="description" content="Anote no celular, em 1 minuto, o que ganhou, rodou e gastou. A planilha calcula o seu lucro limpo por dia, por km e por hora.">
+<meta name="theme-color" content="#13263F">
+<meta name="site-versao" content="2026-11-27 · v1 (não publicada)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A planilha que mostra quanto sobra de verdade de cada km que você roda">
+<meta property="og:description" content="Anote no celular, em 1 minuto, o que ganhou, rodou e gastou. A planilha calcula o seu lucro limpo por dia, por km e por hora.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- 1 a 3 · Topo · ficha: H3-tela-que-endireita -->
+<header class="dobra escura grade topo">
+  <div class="coluna">
+    <p class="faixa">Para motorista de aplicativo e entregador</p>
+    <h1>A planilha que mostra quanto sobra <span class="destaque">de verdade</span> de cada km que você roda</h1>
+    <p class="sub">Anote no celular, em 1 minuto, o que ganhou, rodou e gastou. A planilha calcula o seu lucro limpo por dia, por km e por hora.</p>
+
+    <figure class="celular celular-topo" aria-label="Celular mostrando o Painel do mês da planilha, com números de exemplo">
+      <div class="tela">
+        <span class="selo-exemplo">exemplo</span>
+        <div class="planilha-titulo">PAINEL DO MÊS</div>
+        <div class="linha"><span>Mês</span><span class="cel amarela">Novembro</span></div>
+        <div class="card-lucro">
+          <span>LUCRO LIMPO DO MÊS</span>
+          <strong class="conta" data-final="2323.76">R$ 2.323,76</strong>
+        </div>
+        <div class="linha"><span>Lucro limpo por km</span><span class="cel verde">R$ 0,57</span></div>
+        <div class="linha"><span>Lucro limpo por hora</span><span class="cel verde">R$ 10,66</span></div>
+      </div>
+    </figure>
+
+    <a class="botao" data-plano="completo" href="#planos">QUERO A PLANILHA COMPLETA POR R$ 29,90</a>
+    <p class="aviso-link" hidden></p>
+    <p class="selos">Acesso na hora pelo e-mail · Google Planilhas e Excel · Garantia de 7 dias</p>
+  </div>
+</header>
+
+<main>
+
+<!-- 4 · Isso é para você se · sem ficha (lista da régua v2) -->
+<section class="moldura" aria-labelledby="t-paravoce">
+  <div class="painel-claro">
+    <div class="coluna">
+      <h2 id="t-paravoce">Isso é para você se…</h2>
+      <ul class="lista-check">
+        <li>Roda 8, 10, 12 horas e no fim do mês não sabe para onde foi o dinheiro.</li>
+        <li>Olha o valor no app, pensa "hoje foi bom", e mesmo assim a conta não fecha.</li>
+        <li>Já levou susto com pneu, óleo ou revisão e não tinha nada guardado.</li>
+        <li>Aceita qualquer corrida com medo de ficar parado.</li>
+        <li>Roda em mais de um app e não sabe qual paga melhor.</li>
+      </ul>
+      <p class="nota-apps">Serve para carro e moto: Uber, 99, inDrive, iFood, Rappi, Lalamove e corrida particular.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · O problema · ficha: B6-antes-e-depois -->
+<section class="dobra escura grade" aria-labelledby="t-problema">
+  <div class="coluna">
+    <h2 id="t-problema">O app mostra quanto você faturou. Ninguém te mostra quanto sobrou.</h2>
+    <p>Pense nos R$ 250 de um dia bom, por exemplo. Desse valor ainda saem o combustível, o desgaste do pneu, o óleo, a parcela ou o aluguel do carro, o seguro e o celular.</p>
+    <p>Parte desses gastos só chega no mês seguinte, por isso nunca entra na conta do dia. No fim, você pode estar rodando algumas horas por dia só para pagar o carro, sem perceber.</p>
+  </div>
+</section>
+
+<!-- 6 · A virada · ficha: B6-antes-e-depois -->
+<section class="moldura" aria-labelledby="t-virada">
+  <div class="painel-claro">
+    <div class="coluna">
+      <h2 id="t-virada">O número que muda tudo: o seu custo por km</h2>
+      <p>Cada km que você roda custa dinheiro: o combustível, mais um pedaço do pneu e do óleo, mais um pedaço da parcela e do seguro.</p>
+      <p>Quando você sabe esse número, fica claro se o dia pagou e onde o seu ganho rende mais. No Completo, a calculadora ainda diz na hora se aquela corrida de R$ 9, com 4 km até o passageiro, compensa.</p>
+      <p class="conta-km">A Planilha do Motorista faz a conta do custo por km sozinha, com os seus números. É a <strong>Conta do Km Limpo</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Como funciona · ficha: B1-passo-a-passo-empilhado -->
+<section class="dobra escura grade" aria-labelledby="t-como">
+  <div class="coluna">
+    <h2 id="t-como">Como funciona</h2>
+    <ol class="passos">
+      <li><span class="num" aria-hidden="true">01</span><div><strong>Configure uma vez:</strong> o consumo do veículo, o preço do combustível e os custos fixos do mês.</div></li>
+      <li><span class="num" aria-hidden="true">02</span><div><strong>Anote no fim do dia, em 1 minuto:</strong> uma linha para cada app, com ganho, km, horas e combustível.</div></li>
+      <li><span class="num" aria-hidden="true">03</span><div><strong>Abra o Painel:</strong> lucro limpo do mês, quanto sobra por km e por hora, o melhor dia e o melhor app.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8 · Veja funcionando · sem ficha (mockups vivos com os números da DEMO) -->
+<section class="moldura" aria-labelledby="t-veja">
+  <div class="painel-claro">
+    <div class="coluna">
+      <h2 id="t-veja">Veja funcionando</h2>
+
+      <div class="prints">
+        <figure class="print">
+          <div class="celular" aria-label="Painel do mês da planilha, com números de exemplo">
+            <div class="tela">
+              <span class="selo-exemplo">exemplo</span>
+              <div class="planilha-titulo">PAINEL DO MÊS</div>
+              <div class="linha"><span>Mês</span><span class="cel amarela">Novembro</span></div>
+              <div class="card-lucro"><span>LUCRO LIMPO DO MÊS</span><strong>R$ 2.323,76</strong></div>
+              <div class="linha"><span>Ganho nos apps + gorjetas</span><span class="cel verde">R$ 6.506,87</span></div>
+              <div class="linha"><span>Combustível</span><span class="cel verde">R$ 2.135,00</span></div>
+              <div class="linha"><span>Km rodados</span><span class="cel verde">4.110</span></div>
+              <div class="linha forte"><span>Lucro limpo por km</span><span class="cel verde">R$ 0,57</span></div>
+              <div class="linha forte"><span>Lucro limpo por hora</span><span class="cel verde">R$ 10,66</span></div>
+              <div class="linha"><span>Dias rodados</span><span class="cel verde">22</span></div>
+              <div class="linha forte"><span>MELHOR APP</span><span class="cel verde">Uber</span></div>
+              <div class="linha forte"><span>MELHOR DIA</span><span class="cel verde">Quarta</span></div>
+            </div>
+          </div>
+          <figcaption>Lucro limpo, quanto sobra por km e por hora, e o app e o dia que mais deixaram dinheiro.</figcaption>
+        </figure>
+
+        <figure class="print">
+          <div class="celular" aria-label="Aba Corrida da planilha respondendo vale a pena, com números de exemplo">
+            <div class="tela">
+              <span class="selo-exemplo">exemplo</span>
+              <div class="planilha-titulo">VALE A PENA ACEITAR ESSA CORRIDA?</div>
+              <div class="linha forte"><span>Valor oferecido (R$)</span><span class="cel amarela">R$ 12,00</span></div>
+              <div class="linha forte"><span>Km até buscar</span><span class="cel amarela">2,0</span></div>
+              <div class="linha forte"><span>Km da corrida ou entrega</span><span class="cel amarela">6,0</span></div>
+              <div class="linha forte"><span>Tempo total (minutos)</span><span class="cel amarela">18</span></div>
+              <div class="linha"><span>O que essa corrida te custa</span><span class="cel verde">R$ 8,21</span></div>
+              <div class="linha"><span>Sobra de verdade</span><span class="cel verde">R$ 3,79</span></div>
+              <div class="linha"><span>Você ganha por km</span><span class="cel verde">R$ 1,50</span></div>
+              <div class="linha"><span>Seu mínimo por km</span><span class="cel verde">R$ 1,33</span></div>
+              <div class="resposta"><span>RESPOSTA</span><strong>✅ VALE A PENA</strong></div>
+            </div>
+          </div>
+          <figcaption>Você digita o valor e a distância, e a resposta aparece na hora. <em>(Completo)</em></figcaption>
+        </figure>
+
+        <figure class="print">
+          <div class="celular" aria-label="Aba Manutenção da planilha com itens em dia, chegando e para trocar já, com números de exemplo">
+            <div class="tela">
+              <span class="selo-exemplo">exemplo</span>
+              <div class="planilha-titulo">MANUTENÇÃO</div>
+              <div class="linha forte"><span>Km atual do veículo</span><span class="cel amarela">91.500</span></div>
+              <div class="manut cab"><span>Item</span><span>Próxima troca</span><span>Situação</span></div>
+              <div class="manut"><span>Troca de óleo e filtro</span><span>92.000</span><span class="sit chegando">Está chegando</span></div>
+              <div class="manut"><span>Pneus (o jogo)</span><span>100.000</span><span class="sit emdia">Em dia</span></div>
+              <div class="manut"><span>Pastilhas de freio</span><span>95.000</span><span class="sit emdia">Em dia</span></div>
+              <div class="manut"><span>Alinhamento</span><span>92.000</span><span class="sit chegando">Está chegando</span></div>
+              <div class="manut"><span>Correia dentada</span><span>90.000</span><span class="sit trocar">TROCAR JÁ</span></div>
+              <div class="manut"><span>Bateria</span><span>90.000</span><span class="sit trocar">TROCAR JÁ</span></div>
+              <div class="linha forte"><span>Guardar por km</span><span class="cel verde">R$ 0,147</span></div>
+            </div>
+          </div>
+          <figcaption>Você atualiza o km, e a planilha mostra o que está em dia, o que está chegando e o que é para trocar já. <em>(Completo)</em></figcaption>
+        </figure>
+      </div>
+
+      <p class="nota-exemplo"><em>Os números das imagens são de exemplo. Na sua planilha, entram os seus.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 e 10 · O que você recebe e bônus · ficha: B2-grade-de-icones -->
+<section class="dobra escura grade" aria-labelledby="t-recebe">
+  <div class="coluna">
+    <h2 id="t-recebe">O que você recebe</h2>
+    <p class="rotulo"><em>Nos dois planos:</em></p>
+    <ul class="itens">
+      <li><strong>Lançamento do dia:</strong> anota tudo em 1 minuto, direto no celular.</li>
+      <li><strong>Painel do mês:</strong> lucro limpo, quanto sobra por km e por hora, e os dias rodados.</li>
+      <li><strong>Por app e por dia da semana:</strong> quanto cada um deixou de dinheiro e quanto sobra por hora.</li>
+      <li><strong>Custos fixos na conta:</strong> parcela, seguro, IPVA, celular e MEI, divididos por km.</li>
+    </ul>
+    <p class="rotulo"><em>Só no Completo:</em></p>
+    <ul class="itens completo">
+      <li><strong>Quanto guardar por km</strong> para pneu, óleo e revisão, calculado sozinho.</li>
+      <li><strong>Meta do mês:</strong> quanto falta e quantas horas e dias você ainda precisa rodar.</li>
+      <li><strong>12 meses e visão do ano:</strong> compare um mês com o outro.</li>
+      <li><strong>Versão em Excel</strong>, além do Google Planilhas.</li>
+    </ul>
+
+    <h2 class="titulo-bonus">Os bônus do plano Completo</h2>
+    <div class="bonus">
+      <article class="card-bonus">
+        <h3>Bônus 1 · Calculadora "Vale a pena aceitar essa corrida?"</h3>
+        <p>Digite o valor, os km até buscar e os km da corrida. A resposta vem na hora: vale a pena, só paga o custo ou dá prejuízo.</p>
+        <p class="preco-bonus">Grátis no Completo</p>
+      </article>
+      <article class="card-bonus">
+        <h3>Bônus 2 · Checklist de manutenção por km</h3>
+        <p>Óleo, pneu, freio, alinhamento, correia e bateria, cada um com o aviso "em dia", "está chegando" ou "trocar já".</p>
+        <p class="preco-bonus">Grátis no Completo</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Planos · ficha: P4-tabela-de-planos -->
+<section class="moldura" id="planos" aria-labelledby="t-planos">
+  <div class="painel-claro">
+    <div class="coluna larga">
+      <h2 id="t-planos">Escolha o seu plano</h2>
+      <div class="planos">
+        <article class="plano">
+          <h3>BÁSICO · R$ 14,90</h3>
+          <ul>
+            <li>Lançamento do dia</li>
+            <li>Painel do mês</li>
+            <li>Por app e por dia da semana</li>
+            <li>1 mês (você copia para o próximo)</li>
+            <li>Google Planilhas</li>
+          </ul>
+          <a class="botao secundario" data-plano="basico" href="#planos">QUERO O BÁSICO</a>
+          <p class="aviso-link" hidden></p>
+        </article>
+        <article class="plano recomendado">
+          <p class="tag-recomendado">⭐ recomendado</p>
+          <h3>COMPLETO · R$ 29,90</h3>
+          <ul>
+            <li>Tudo do Básico</li>
+            <li>12 meses e visão do ano</li>
+            <li>Quanto guardar por km</li>
+            <li>Meta do mês</li>
+            <li>Google Planilhas e Excel</li>
+            <li>+ Bônus 1 e Bônus 2</li>
+          </ul>
+          <p class="preco-final">Por <strong>R$ 29,90</strong>, pagamento único</p>
+          <a class="botao" data-plano="completo" href="#planos">QUERO O COMPLETO</a>
+          <p class="aviso-link" hidden></p>
+        </article>
+      </div>
+      <p class="ancora">Custa menos que meio tanque de combustível, e mostra quanto do seu ganho fica no tanque todo mês.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 e 13 · Garantia e Comprei, e agora? · sem ficha (texto direto) -->
+<section class="dobra escura grade" aria-labelledby="t-garantia">
+  <div class="coluna">
+    <div class="garantia">
+      <div class="selo-7" aria-hidden="true"><span>7</span><small>dias</small></div>
+      <p id="t-garantia"><strong>Garantia de 7 dias.</strong> Use a planilha por uma semana. Se não gostar, peça o reembolso pela própria Kiwify dentro de 7 dias e receba 100% de volta, sem precisar explicar o motivo.</p>
+    </div>
+
+    <h2>Comprei, e agora?</h2>
+    <ol class="passos compactos">
+      <li><span class="num" aria-hidden="true">01</span><div>O pagamento é aprovado: no Pix, na hora; no cartão, em poucos minutos; no boleto, em até 3 dias úteis depois de pago.</div></li>
+      <li><span class="num" aria-hidden="true">02</span><div>O acesso chega no seu e-mail, com o link do Google Planilhas (e, no Completo, o arquivo em Excel).</div></li>
+      <li><span class="num" aria-hidden="true">03</span><div>Abra a aba "Comece Aqui" e siga os passos.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 14 · Perguntas rápidas · ficha: F1-sanfona-simples -->
+<section class="moldura" aria-labelledby="t-perguntas">
+  <div class="painel-claro">
+    <div class="coluna">
+      <h2 id="t-perguntas">Perguntas rápidas</h2>
+      <div class="faq">
+        <details><summary>Funciona no celular?</summary><p>Sim, no aplicativo Google Planilhas, que é grátis no Android e no iPhone.</p></details>
+        <details><summary>Preciso saber mexer em Excel?</summary><p>Não. Você preenche os campos amarelos, e o resto a planilha calcula.</p></details>
+        <details><summary>Serve para moto?</summary><p>Sim. É só colocar o consumo e os custos da sua moto e trocar os itens de manutenção pelos dela.</p></details>
+        <details><summary>Sou entregador, serve?</summary><p>Sim. iFood, Rappi e Lalamove já estão na lista, e você pode trocar os nomes dos apps.</p></details>
+        <details><summary>Rodo em mais de um app no mesmo dia. E aí?</summary><p>Anote uma linha para cada app.</p></details>
+        <details><summary>A planilha puxa os dados do Uber ou do iFood sozinha?</summary><p>Não, os apps não permitem. Você anota em 1 minuto.</p></details>
+        <details><summary>É assinatura?</summary><p>Não. Você paga uma vez e a planilha é sua.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dobra escura grade fechamento" aria-label="Chamada final">
+  <div class="coluna">
+    <a class="botao grande" data-plano="completo" href="#planos">QUERO SABER QUANTO SOBRA DE VERDADE · R$ 29,90</a>
+    <p class="aviso-link" hidden></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="coluna">
+    <p>Esta planilha organiza os seus números. Não é consultoria financeira nem contábil. · Vendido por João Victor de Souza, CPF 018.870.626-70 · <a data-link="POLITICA_PRIVACIDADE">Política de privacidade</a> · <a data-link="TERMOS_DE_USO">Termos de uso</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
