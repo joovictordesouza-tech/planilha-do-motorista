@@ -15,7 +15,7 @@
 window.PAGINA_CONFIG = {
   CHECKOUT_BASICO: "https://pay.kiwify.com.br/flLDT0O",
   CHECKOUT_COMPLETO: "https://pay.kiwify.com.br/sBCvmho",
-  PIXEL_META: "",
+  PIXEL_META: "1180213404547609",
   POLITICA_PRIVACIDADE: "",
   TERMOS_DE_USO: "",
   MARCA_PAGINA: "pv-planilha-do-motorista",
