@@ -13,8 +13,8 @@
   - DEPOIMENTOS_TITULO: provisório; o dono aprova o texto final quando os depoimentos chegarem.
 */
 window.PAGINA_CONFIG = {
-  CHECKOUT_BASICO: "[INSERIR link do checkout Kiwify Básico]",
-  CHECKOUT_COMPLETO: "[INSERIR link do checkout Kiwify Completo]",
+  CHECKOUT_BASICO: "https://pay.kiwify.com.br/flLDT0O",
+  CHECKOUT_COMPLETO: "https://pay.kiwify.com.br/sBCvmho",
   PIXEL_META: "",
   POLITICA_PRIVACIDADE: "",
   TERMOS_DE_USO: "",
